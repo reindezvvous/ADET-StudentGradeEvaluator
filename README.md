@@ -1,8 +1,8 @@
 # Activity 1: Student Grade Evaluation System | C# Console Application
 
 > **Name:** **Monterey, Reine Arabelle L.**
-**Section:**  BSCS 3-2 
-**Project Name:** `StudentGradeEvaluator`
+> **Section:**  BSCS 3-2 
+> **Project Name:** `StudentGradeEvaluator`
 
 --------------
 
