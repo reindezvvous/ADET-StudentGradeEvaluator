@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Xml.Linq;
+using System.Text.RegularExpressions;
 
 namespace StudentGradeEvaluator
 {
@@ -13,13 +13,13 @@ namespace StudentGradeEvaluator
                 Console.WriteLine("                     STUDENT GRADE EVALUATION SYSTEM                    ");
                 Console.WriteLine("==========================================================================");
 
-                string name; 
+                string name;
                 while (true)
                 {
                     Console.Write("\nEnter Student's Full Name: ");
                     name = (Console.ReadLine() ?? "").Trim();
-                    if (!string.IsNullOrWhiteSpace(name)) break;
-                    Console.WriteLine("Invalid input. Student name cannot be empty.");
+                    if (!string.IsNullOrWhiteSpace(name) && Regex.IsMatch(name, @"^[A-Za-z\s]+$")) break;
+                    Console.WriteLine("Invalid input. Student name cannot be empty, cannot have numbers, and cannot include symbols.");
                 }
                 double quiz = ReadGrade("Enter Quiz Grade (0-100): ");
                 double midtermExam = ReadGrade("Enter Midterm Examination Grade (0-100): ");
@@ -53,9 +53,15 @@ namespace StudentGradeEvaluator
             {
                 Console.Write(message);
                 string read = (Console.ReadLine() ?? "").Trim();
-                if (double.TryParse(read, out double g) && g >= 0 && g <= 100)
+
+                if (string.IsNullOrEmpty(read))
+                    Console.WriteLine("Invalid grade input. Grade cannot be empty.");
+                else if (!double.TryParse(read, out double g) || double.IsNaN(g) || double.IsInfinity(g))
+                    Console.WriteLine("Invalid grade input. Please enter a valid number.");
+                else if (g < 0 || g > 100)
+                    Console.WriteLine("Invalid grade input. Grade must be between 0 and 100 only.");
+                else
                     return g;
-                Console.WriteLine("Invalid grade input. Only accepts numbers 0-100. Please try again.");
             }
         }
     }
